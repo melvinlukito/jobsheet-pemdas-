@@ -1,0 +1,444 @@
+/* =========================================================
+   Portofolio Melvin Lukito – style.css
+   ========================================================= */
+
+/* ---------- Warna & ukuran (ganti di sini untuk ubah tema) ---------- */
+:root {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --ink: #12263f;
+  --ink-soft: #4a5d75;
+  --line: #d3dce8;
+  --accent: #dc2626;
+  --accent-ink: #ffffff;
+  --mint: #0f8f6e;
+
+  --code-bg: #12263f;
+  --code-ink: #dbe6f5;
+  --code-key: #8fb4ff;
+  --code-str: #7fe0bf;
+  --code-num: #ffcf7a;
+
+  --font-head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --radius: 10px;
+  --max: 1080px;
+  color-scheme: light;
+}
+
+/* Tema gelap: mengikuti pengaturan perangkat, atau pilihan tombol Tema */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1a2b;
+    --surface: #15263d;
+    --ink: #e6eefb;
+    --ink-soft: #9db0c9;
+    --line: #26405f;
+    --accent: #dc2626;
+    --accent-ink: #0e1a2b;
+    --mint: #5fd8b4;
+    --code-bg: #0a1423;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1a2b;
+  --surface: #15263d;
+  --ink: #e6eefb;
+  --ink-soft: #9db0c9;
+  --line: #26405f;
+  --accent: #7ea2ff;
+  --accent-ink: #0e1a2b;
+  --mint: #5fd8b4;
+  --code-bg: #0a1423;
+  color-scheme: dark;
+}
+
+/* ---------- Dasar ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.15;
+  margin: 0;
+}
+
+p { margin: 0; }
+a { color: var(--accent); }
+ul { list-style: none; margin: 0; padding: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  z-index: 100;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+
+.theme-toggle,
+.nav-toggle {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+}
+.theme-toggle:hover,
+.nav-toggle:hover { border-color: var(--accent); }
+.nav-toggle { display: none; }
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+}
+.btn-primary { background:var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-ghost { background: transparent; color: var(--accent); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* ---------- Hero ---------- */
+.hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vw, 6.5rem) clamp(1rem, 4vw, 2.5rem);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.hero-role {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--mint);
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero-lead {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* ---------- Jendela kode ---------- */
+.editor {
+  margin: 0;
+  background: var(--code-bg);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: 0 24px 48px -28px rgba(18, 38, 63, 0.55);
+}
+
+.editor-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+.editor-file {
+  margin-left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--code-ink);
+  opacity: 0.7;
+}
+
+.editor-code {
+  margin: 0;
+  padding: 1.25rem 1.4rem 1.5rem;
+  min-height: 15.5rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--code-ink);
+}
+.editor-code code { font-family: inherit; white-space: pre; }
+
+.tok-key { color: var(--code-key); }
+.tok-str { color: var(--code-str); }
+.tok-num { color: var(--code-num); }
+
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--code-ink);
+  animation: kedip 1s steps(1) infinite;
+}
+@keyframes kedip { 50% { opacity: 0; } }
+
+/* ---------- Seksi umum ---------- */
+.section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+.section h2 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin-bottom: 1.75rem;
+}
+
+/* ---------- Tentang ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+.about-grid p { max-width: 38rem; color: var(--ink-soft); }
+
+.facts {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.5rem 1.25rem;
+}
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts div:last-child { border-bottom: 0; }
+.facts dt { color: var(--ink-soft); }
+.facts dd { margin: 0; font-weight: 600; text-align: right; }
+
+/* ---------- Keahlian ---------- */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+.skills li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.skills h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.skills p { color: var(--ink-soft); font-size: 0.98rem; }
+
+/* ---------- Proyek ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.filter {
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 1.1rem;
+  cursor: pointer;
+}
+.filter:hover { border-color: var(--accent); }
+.filter.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.project[hidden] { display: none; }
+.project h3 { font-size: 1.2rem; }
+.project p { color: var(--ink-soft); font-size: 0.98rem; }
+.project .stack {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+.project-link { font-weight: 600; }
+
+.tag {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mint);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.05rem 0.7rem;
+}
+
+/* ---------- Kontak ---------- */
+.contact-lead { color: var(--ink-soft); margin-bottom: 1.5rem; }
+
+.contact-form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 34rem;
+}
+.contact-form label { font-weight: 600; margin-top: 0.5rem; }
+.contact-form input,
+.contact-form textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.9rem;
+  width: 100%;
+}
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: var(--accent); }
+.contact-form .btn { justify-self: start; margin-top: 0.75rem; }
+
+.form-status { min-height: 1.5rem; font-size: 0.95rem; color: var(--ink-soft); }
+.form-status.is-error { color: #c0392b; }
+.form-status.is-ok { color: var(--mint); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem clamp(1rem, 4vw, 2.5rem);
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 820px) {
+  .hero,
+  .about-grid { grid-template-columns: 1fr; }
+
+  .nav-toggle { display: inline-block; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav.is-open { display: flex; }
+}
+
+/* ---------- Kurangi gerakan jika diminta pengguna ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor { animation: none; }
+}

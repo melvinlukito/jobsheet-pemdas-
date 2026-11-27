@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melvin Lukito – Portofolio Teknik Informatika</title>
+  <meta name="description" content="Portofolio Melvin Lukito, siswa kelas 10 Teknik Informatika, fokus pemrograman.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <header class="site-header">
+    <a class="brand" href="#beranda" aria-label="Melvin Lukito, ke beranda">Melvin Lukito</a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="menu">Menu</button>
+
+    <nav id="menu" class="nav" aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#kontak">Kontak</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema terang atau gelap">Tema</button>
+    </nav>
+  </header>
+
+  <main id="konten">
+
+    <!-- BERANDA -->
+    <section class="hero" id="beranda">
+      <div class="hero-text">
+        <p class="hero-role">Kelas 10 · Teknik Informatika · Pemrograman</p>
+        <h1>Melvin Lukito</h1>
+        <p class="hero-lead">
+          Saya belajar membuat program dan website dari nol. Di sini saya
+          mengumpulkan proyek-proyek yang sudah saya buat selama belajar.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#proyek">Lihat proyek</a>
+          <a class="btn btn-ghost" href="#kontak">Hubungi saya</a>
+        </div>
+      </div>
+
+      <!-- Jendela kode: diketik otomatis oleh script.js -->
+      <figure class="editor" aria-label="Ringkasan profil Melvin dalam bentuk kode">
+        <div class="editor-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="editor-file">melvin.js</span>
+        </div>
+        <pre class="editor-code"><code id="kode">const melvin = {
+  nama: "Melvin Lukito",
+  kelas: 10,
+  jurusan: "Teknik Informatika",
+  fokus: "Pemrograman",
+  belajar: ["HTML", "CSS", "JavaScript"],
+  target: "Jadi programmer web",
+};</code></pre>
+      </figure>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="section" id="tentang">
+      <h2>Tentang saya</h2>
+      <div class="about-grid">
+        <p>
+          Halo, saya Melvin Lukito, siswa kelas 10 jurusan Teknik Informatika
+          dengan fokus pemrograman. Saya suka mengubah ide menjadi sesuatu yang
+          bisa dijalankan di layar, mulai dari halaman web sederhana sampai
+          program kecil yang menyelesaikan masalah sehari-hari.
+        </p>
+        <dl class="facts">
+          <div><dt>Nama</dt><dd>Melvin Lukito</dd></div>
+          <div><dt>Kelas</dt><dd>10</dd></div>
+          <div><dt>Jurusan</dt><dd>Teknik Informatika</dd></div>
+          <div><dt>Fokus</dt><dd>Pemrograman</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section class="section" id="keahlian">
+      <h2>Keahlian</h2>
+      <ul class="skills">
+        <li>
+          <h3>HTML</h3>
+          <p>Menyusun struktur halaman web yang rapi dan mudah dibaca.</p>
+        </li>
+        <li>
+          <h3>CSS</h3>
+          <p>Mengatur warna, tata letak, dan tampilan agar nyaman di HP maupun laptop.</p>
+        </li>
+        <li>
+          <h3>JavaScript</h3>
+          <p>Membuat halaman bisa merespons klik, input, dan perubahan data.</p>
+        </li>
+        <li>
+          <h3>Logika pemrograman</h3>
+          <p>Memecah masalah menjadi langkah kecil: urutan, percabangan, dan perulangan.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- PROYEK -->
+    <section class="section" id="proyek">
+      <h2>Proyek</h2>
+
+      <div class="filters" role="group" aria-label="Saring proyek">
+        <button class="filter is-active" data-filter="semua" aria-pressed="true">Semua</button>
+        <button class="filter" data-filter="web" aria-pressed="false">Web</button>
+        <button class="filter" data-filter="logika" aria-pressed="false">Logika</button>
+      </div>
+
+      <!-- Ganti judul, deskripsi, dan tautan di bawah dengan proyek asli kamu -->
+      <ul class="projects" id="daftarProyek">
+        <li class="project" data-kategori="web">
+          <span class="tag">Web</span>
+          <h3>Web Portofolio</h3>
+          <p>Halaman perkenalan diri yang dibuat dengan HTML, CSS, dan JavaScript. Ini website yang sedang kamu lihat.</p>
+          <p class="stack">HTML · CSS · JavaScript</p>
+          <a href="#" class="project-link">Lihat kode</a>
+        </li>
+        <li class="project" data-kategori="web">
+          <span class="tag">Web</span>
+          <h3>Daftar Tugas</h3>
+          <p>Aplikasi kecil untuk mencatat, menandai selesai, dan menghapus tugas sekolah.</p>
+          <p class="stack">HTML · CSS · JavaScript</p>
+          <a href="#" class="project-link">Lihat kode</a>
+        </li>
+        <li class="project" data-kategori="logika">
+          <span class="tag">Logika</span>
+          <h3>Kalkulator Sederhana</h3>
+          <p>Program hitung yang melatih percabangan dan fungsi: tambah, kurang, kali, bagi.</p>
+          <p class="stack">JavaScript</p>
+          <a href="#" class="project-link">Lihat kode</a>
+        </li>
+        <li class="project" data-kategori="logika">
+          <span class="tag">Logika</span>
+          <h3>Tebak Angka</h3>
+          <p>Permainan menebak angka acak yang melatih perulangan dan kondisi.</p>
+          <p class="stack">JavaScript</p>
+          <a href="#" class="project-link">Lihat kode</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section" id="kontak">
+      <h2>Kontak</h2>
+      <p class="contact-lead">Ada pertanyaan atau ingin mengajak kerja sama? Tulis pesan di sini.</p>
+
+      <form class="contact-form" id="formKontak" novalidate>
+        <label for="nama">Nama</label>
+        <input id="nama" name="nama" type="text" autocomplete="name" required>
+
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" name="pesan" rows="5" required></textarea>
+
+        <p class="form-status" id="statusForm" role="status"></p>
+        <button class="btn btn-primary" type="submit">Kirim lewat email</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="tahun">2026</span> Melvin Lukito · Kelas 10 Teknik Informatika</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

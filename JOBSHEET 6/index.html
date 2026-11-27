@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Saya - Professional Web Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="#" class="font-bold text-xl tracking-wide text-primary-600 dark:text-primary-500">Portofolio.</a>
+            
+            <!-- Menu Navigasi (Desktop) -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#about" class="hover:text-primary-600 transition">Tentang</a>
+                <a href="#skills" class="hover:text-primary-600 transition">Keahlian</a>
+                <a href="#projects" class="hover:text-primary-600 transition">Proyek</a>
+                <a href="#contact" class="hover:text-primary-600 transition">Kontak</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <!-- Tombol Ganti Tema -->
+                <button id="theme-toggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <i id="theme-icon" class="fa-solid fa-moon text-gray-600 dark:text-yellow-400"></i>
+                </button>
+                <!-- Menu Toggle (Mobile) -->
+                <button id="menu-btn" class="md:hidden p-2 text-gray-600 dark:text-gray-300">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown (Mobile) -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 space-y-2">
+            <a href="#about" class="block py-2 hover:text-primary-600">Tentang</a>
+            <a href="#skills" class="block py-2 hover:text-primary-600">Keahlian</a>
+            <a href="#projects" class="block py-2 hover:text-primary-600">Proyek</a>
+            <a href="#contact" class="block py-2 hover:text-primary-600">Kontak</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="pt-32 pb-20 md:pt-40 md:pb-32 px-4 max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+        <div class="flex-1 text-center md:text-left space-y-6">
+            <div class="inline-block px-3 py-1 bg-primary-50 dark:bg-primary-950/50 text-primary-600 dark:text-primary-400 rounded-full text-xs font-semibold tracking-wide uppercase">
+                Selamat Datang di Portofolio Saya
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight">
+                Halo, Saya <span class="text-primary-600 dark:text-primary-500">melvin</span>
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-400 max-w-lg mx-auto md:mx-0">
+                Seorang Web Developer dan UI/UX Enthusiast yang berfokus menciptakan pengalaman digital yang menarik, bersih, dan fungsional.
+            </p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-2">
+                <a href="#projects" class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl shadow-lg shadow-primary-600/30 transition">
+                    Lihat Proyek
+                </a>
+                <a href="#contact" class="px-6 py-3 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 font-medium rounded-xl transition">
+                    Hubungi Saya
+                </a>
+            </div>
+        </div>
+        <!-- Foto Profil Placeholder -->
+        <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-tr from-primary-500 to-teal-400 p-1 shadow-2xl">
+            <div class="w-full h-full bg-white dark:bg-gray-900 rounded-full flex items-center justify-center overflow-hidden">
+                <i class="fa-solid fa-user text-7xl text-gray-300 dark:text-gray-700"></i>
+                <!-- Jika punya
